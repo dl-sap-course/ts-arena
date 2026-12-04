@@ -1,0 +1,13 @@
+schema_version: 1
+name: "DLinear with quantile head"
+view: {regular: grid, irregular: obs}
+tokenizer: grid_bins
+time_encoding: none
+backbone: linear
+head: quantile
+loss: pinball
+normalization: global
+synthetic: {used: false, family: none, ratio: 0.0}
+params_declared: {regular: 2.5e5, irregular: 5.6e4}  # largest count over the task shapes (validate compares with the maximum it measures)
+notes: {tokenizer: "binned grid on irregular tasks"}
+inspired_by: ["2205.13504"]

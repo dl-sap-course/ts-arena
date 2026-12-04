@@ -1,0 +1,10 @@
+# Build context filter for Dockerfile.cpu (BuildKit reads <Dockerfile>.dockerignore).
+# Only the lock, pyproject, README and src/ enter the image.
+*
+!requirements-cpu.txt
+!pyproject.toml
+!README.md
+!src/
+src/**/__pycache__
+src/**/*.pyc
+src/*.egg-info

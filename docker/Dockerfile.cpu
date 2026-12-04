@@ -1,0 +1,45 @@
+# syntax=docker/dockerfile:1.7
+# ts-arena runtime image, CPU variant (machines without a GPU, CI).
+# Same pins as the GPU image except torch (2.11.0+cpu) and no CUDA libraries.
+# Build from the ts-arena repository root:
+#   docker build -f docker/Dockerfile.cpu -t ts-arena-runtime:1.0.0-cpu .
+# Pin the base by digest before the course starts: --build-arg BASE=ubuntu:24.04@sha256:<digest>
+ARG BASE=ubuntu:24.04
+
+FROM ${BASE} AS build
+ARG DEBIAN_FRONTEND=noninteractive
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3.12 python3.12-venv ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+RUN python3.12 -m venv /opt/venv
+ENV PATH=/opt/venv/bin:$PATH PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+COPY requirements-cpu.txt /tmp/requirements.txt
+RUN pip install --require-hashes --no-deps -r /tmp/requirements.txt
+COPY pyproject.toml README.md /src/tsarena/
+COPY src /src/tsarena/src
+RUN pip install --no-deps --no-build-isolation /src/tsarena \
+ && python -c "import tsarena, torch, numpy, scipy, pandas, sklearn, einops, yaml, torchdiffeq; print('tsarena', tsarena.__file__, 'torch', torch.__version__)" \
+ && pip uninstall -y pip \
+ && python -m compileall -q /opt/venv \
+ && rm -rf /src /tmp/requirements.txt
+
+FROM ${BASE}
+ARG DEBIAN_FRONTEND=noninteractive
+ARG TSARENA_VERSION=1.0.0
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3.12 \
+ && rm -rf /var/lib/apt/lists/* /var/cache/apt/* \
+ && groupadd -g 10001 arena && useradd -u 10001 -g 10001 -M -d /tmp -s /usr/sbin/nologin arena
+COPY --from=build /opt/venv /opt/venv
+ENV PATH=/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+    HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 \
+    CUDA_VISIBLE_DEVICES=""
+LABEL org.opencontainers.image.title="ts-arena-runtime" \
+      org.opencontainers.image.version="${TSARENA_VERSION}-cpu" \
+      org.opencontainers.image.description="Offline runtime for the ts-arena challenge (torch 2.11.0+cpu)" \
+      ts-arena.variant="cpu"
+USER 10001:10001
+WORKDIR /tmp
+CMD ["python", "-c", "import tsarena, torch; print('tsarena ok; torch', torch.__version__)"]

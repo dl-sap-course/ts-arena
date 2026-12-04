@@ -1,0 +1,38 @@
+[project]
+name = "tsarena"
+version = "1.0.0"
+description = "Student architecture challenge kit for regular and irregular time series (working name)"
+readme = "README.md"
+requires-python = ">=3.11"
+# torch is left unpinned so the kit installs next to the torch a laptop or Colab already has.
+# The VM image pins torch 2.11.0 (+cu128); local results can differ slightly with other versions.
+# CPU-only machines: install torch from https://download.pytorch.org/whl/cpu first (docs/quickstart.md),
+# or pip downloads the much larger CUDA build.
+dependencies = ["numpy", "scipy", "torch>=2.4", "einops", "pyyaml", "pandas", "scikit-learn"]
+
+[project.optional-dependencies]
+# `pip install -e ".[dev]"` for the kit's own tests (CPU).
+dev = ["pytest>=8", "ruff"]
+# The image's only extra package; optional for ODE-style models.
+ode = ["torchdiffeq"]
+# Optional local experiment tracking (docs/cookbook.md § 12); never used by the evaluator.
+plot = ["matplotlib"]
+wandb = ["wandb"]
+tensorboard = ["tensorboard"]
+
+[project.scripts]
+tsarena = "tsarena.cli:main"
+
+[build-system]
+requires = ["setuptools>=62.3"]  # `**` globs in package-data
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+# resources/ is package data, not code (the starters' submission/ folders are not importable packages).
+exclude = ["tsarena.resources*"]
+
+[tool.setuptools.package-data]
+# Copies of the kit's schemas/, starters/ and template/ (scripts/sync_resources.py keeps them in sync).
+# `**` skips dot-files and dot-folders, so those are listed explicitly.
+tsarena = ["resources/**/*", "resources/template/.gitignore", "resources/template/.github/workflows/*"]

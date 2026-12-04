@@ -1,0 +1,26 @@
+# Keep data, task builds and run outputs OUTSIDE this repository (tsarena validate rejects data
+# files anywhere in the tree). These patterns are a safety net against committing them by mistake.
+raw/
+tasks/
+lookalike/
+arena_work/
+*.npz
+*.npy
+*.pt
+*.ckpt
+*.json
+*.csv
+# ... except the architecture page's data files in docs/ (they go into the upload zip)
+!docs/**/*.json
+!docs/**/*.csv
+# ... and the self-reported results written by `tsarena release` (they go into the upload zip)
+!results/results.json
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+*.ipynb
+.DS_Store
+# the upload zip itself
+*.zip
