@@ -1,0 +1,13 @@
+schema_version: 1
+name: "Constant (last value, context std)"
+view: {regular: obs, irregular: obs}
+tokenizer: observation
+time_encoding: index
+backbone: none
+head: quantile
+loss: pinball
+normalization: global
+synthetic: {used: false, family: none, ratio: 0.0}
+params_declared: {regular: 10, irregular: 10}  # largest count over the task shapes (validate compares with the maximum it measures)
+notes: {head: "last value and context std per channel"}
+inspired_by: []

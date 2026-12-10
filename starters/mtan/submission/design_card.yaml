@@ -1,0 +1,13 @@
+schema_version: 1
+name: "mTAN-style set model"
+view: {regular: obs, irregular: obs}
+tokenizer: observation
+time_encoding: sinusoidal
+backbone: transformer
+head: quantile
+loss: pinball
+normalization: global
+synthetic: {used: false, family: none, ratio: 0.0}
+params_declared: {regular: 2.0e5, irregular: 9.5e4}  # largest count over the task shapes (validate compares with the maximum it measures); wider (d = 96) above 100 channels
+notes: {}
+inspired_by: ["2101.10318"]

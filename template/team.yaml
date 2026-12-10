@@ -1,0 +1,9 @@
+# EDIT BEFORE YOUR FIRST SUBMISSION.
+# team: a pseudonym of 3-32 characters (letters, digits, space, _ or -). It is shown on the public
+#       leaderboard. No real names, e-mails or matriculation numbers. Only the course team knows who is in which team.
+# members: the member ids issued by the course team (1 to 3), shown in the team lobby, e.g. ["m-a1b2", "m-c3d4"].
+#       Until you fill them in, `tsarena validate` warns; fill them in before your first counted submission.
+team: "unnamed-team"
+members: []
+# Kit version (major.minor) this repository was last checked with. `tsarena update --team` sets it.
+tsarena_version: "1.0.*"

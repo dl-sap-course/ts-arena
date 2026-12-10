@@ -1,0 +1,13 @@
+schema_version: 1
+name: "Small PatchTST with quantile head"
+view: {regular: grid, irregular: obs}
+tokenizer: patch
+time_encoding: learned
+backbone: transformer
+head: quantile
+loss: pinball
+normalization: revin
+synthetic: {used: false, family: none, ratio: 0.0}
+params_declared: {regular: 7.7e5, irregular: 2.5e5}  # largest count over the task shapes (validate compares with the maximum it measures)
+notes: {}
+inspired_by: ["2211.14730"]

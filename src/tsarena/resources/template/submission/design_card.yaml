@@ -1,0 +1,16 @@
+# Design card, schema version 1. Allowed values: docs/api.md "Design card". Unknown choices:
+# write "other: <short description>". Keep it in sync with your code; the VM compares it with
+# what config() returns and with the measured parameter count.
+schema_version: 1
+name: "template latent-set transformer"
+view: {regular: obs, irregular: obs}
+tokenizer: observation  # one token per observation (ObsTokenizer)
+time_encoding: sinusoidal  # learned-frequency sinusoids (LearnedFourierTime)
+backbone: transformer   # latents read the context, one Transformer block, queries read the latents
+head: quantile          # 9 quantiles, monotone by construction (MonotoneQuantileHead)
+loss: pinball
+normalization: revin    # masked RevIN per (window, channel) on top of the loop's z-scoring
+synthetic: {used: false, family: none, ratio: 0.0}
+params_declared: {regular: 3.3e4, irregular: 3.2e4}  # largest count over the task shapes (validate compares with the maximum it measures)
+notes: {}
+inspired_by: []
