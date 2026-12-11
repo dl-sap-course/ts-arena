@@ -110,3 +110,22 @@ def test_bad_epoch_switches(tasks, tmp_path, bad):
     from tsarena.submission import StudentError
     with pytest.raises(StudentError):
         loop.fit(tasks["irregular"], make_sub(tmp_path, bad), tmp_path / "ck", seed=0, budget_s=60, max_epochs=2)
+
+
+def test_patience_counts_epochs_on_slow_hardware(tasks, tmp_path, monkeypatch):
+    """Slow steps make the time fallback validate several times per epoch; those validations keep the
+    best checkpoint but never count toward patience, so early stopping still happens after N epochs."""
+    class SlowClock:
+        def __init__(self):
+            self.t = 0.0
+
+        def elapsed(self):
+            self.t += 5.0  # every reading: 5 s later
+            return self.t
+
+    monkeypatch.setattr(loop, "_Clock", SlowClock)
+    st = loop.fit(tasks["irregular"], make_sub(tmp_path, '"patience": 3, "lr": 0.0'), tmp_path / "ck", seed=0,
+                  budget_s=6000, max_epochs=40)
+    assert st["stop_reason"] == "early_stop"
+    assert st["n_val"] > st["epochs_seen"] + 3  # the time fallback did validate within epochs
+    assert 3 <= st["epochs_seen"] <= 5

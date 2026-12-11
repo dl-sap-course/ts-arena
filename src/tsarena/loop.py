@@ -364,7 +364,9 @@ def fit(task_dir, code_dir, ckpt_dir, seed: int, budget_s: float | None = None, 
         trk["loss"] = v if trk["loss"] is None else trk["loss"] + v
         trk["n"] += 1
 
-    def do_val():
+    def do_val(counts: bool = True):
+        """Validate and keep the best checkpoint. `counts`: the validation counts toward patience (epoch
+        cadence); the time fallback's validations never do, so patience counts epochs on any hardware."""
         nonlocal val_est, since_best, best_state, last_val_t, last_val_step, last_val_w
         t = time.monotonic()
         eval_model = ema_model if ema_model is not None else model
@@ -374,9 +376,11 @@ def fit(task_dir, code_dir, ckpt_dir, seed: int, budget_s: float | None = None, 
         st["val_time_s"] += dt
         st["n_val"] += 1
         st["val_history"].append([step, round(clock.elapsed(), 3), w])
-        last_val_t, last_val_step, last_val_w = clock.elapsed(), step, st["windows_seen"]
+        last_val_t, last_val_step = clock.elapsed(), step
+        if counts:
+            last_val_w = st["windows_seen"]
         if not math.isfinite(w):
-            since_best += 1
+            since_best += int(counts)
             return
         if w < st["best_val_wql"] - 1e-6 or best_state is None:
             st["best_val_wql"], st["best_step"] = w, step
@@ -385,7 +389,7 @@ def fit(task_dir, code_dir, ckpt_dir, seed: int, budget_s: float | None = None, 
                        ckpt_dir / "best.pt")
             since_best = 0
         else:
-            since_best += 1
+            since_best += int(counts)
         if tracker is not None:
             trk_row("val", val_wql=w, best_val_wql=st["best_val_wql"])
 
@@ -492,10 +496,11 @@ def fit(task_dir, code_dir, ckpt_dir, seed: int, budget_s: float | None = None, 
             elif val_every_s:
                 due = clock.elapsed() - last_val_t >= val_every_s
             else:
-                due = clock.elapsed() - last_val_t >= budget / 20 or (
-                    val_windows is not None and st["windows_seen"] - last_val_w >= val_windows)
+                by_epoch = val_windows is not None and st["windows_seen"] - last_val_w >= val_windows
+                due = by_epoch or clock.elapsed() - last_val_t >= budget / 20
             if due:
-                do_val()
+                # without an epoch cap the time cadence is the only one, and it counts
+                do_val(counts=replay or bool(val_every_s) or val_windows is None or by_epoch)
                 if since_best >= int(cfg["patience"]):
                     stop = "early_stop"; break
         else:

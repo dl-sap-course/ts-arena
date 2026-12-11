@@ -122,7 +122,7 @@ The binding values are in [RULES.md § 6](../RULES.md#6-compute). A fit has two 
 | Time cap (safety stop) | `task.train_budget_s`. The loop stops before the step that would pass it. Stop reason `budget`. A fit longer than 1.2 × the cap fails with `BudgetExceeded`; the runner kills it at 1.2 × cap + 120 s |
 | Progress `p` | The larger of the time fraction and the epoch fraction, in [0, 1]. It is passed to `lr_multiplier`, `augment` and `train_step` and compared with `synthetic_warmup`. On a run that stops at the epoch cap it is the epoch fraction |
 | Validation | By default once per epoch (`val_per_epoch` times per epoch if set), or after 1/20 of the time cap, whichever comes first. `val_every_s` sets a time cadence instead; epoch ends then also validate |
-| Early stopping | After `patience` validations without a better validation WQL. Stop reason `early_stop`. With the default cadence, `patience` counts epochs, as in most papers |
+| Early stopping | After `patience` validations without a better validation WQL. Stop reason `early_stop`. With the default cadence, `patience` counts epochs, as in most papers: the validations after 1/20 of the time cap (slow machines) can still keep a better checkpoint, but they never count toward patience |
 | Fewer epochs | `config()` may set `max_epochs` below the task's cap, for example to follow a paper's recipe. A larger value has no effect |
 | Checkpoint | The weights with the best validation WQL, after a last validation at the stop |
 
