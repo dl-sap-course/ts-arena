@@ -249,7 +249,7 @@ Tracking runs on your machine only. The evaluator never uses it, and your `submi
 
 ```
 tsarena run --local --code . --tasks ../tasks/ltsf_etth1_96_96 ../tasks/p3_ushcn --work ../arena_work \
-    --seeds 0 1 2 --budget 120 --name base --note "nominated model as is"
+    --seeds 0 1 2 --budget 120 --name base --note "final model as is"
 tsarena run --local --code . --tasks ../tasks/ltsf_etth1_96_96 ../tasks/p3_ushcn --work ../arena_work \
     --seeds 0 1 2 --budget 120 --name no-monotone --set monotone_head=false --note "ablation: plain quantile head"
 tsarena compare base no-monotone --work ../arena_work --ref base
@@ -270,7 +270,7 @@ def build_model(cfg, task):
     return Model(d=cfg["d"], monotone_head=cfg["monotone_head"])
 ```
 
-Then `--set monotone_head=false` runs the ablation, and the nominated code stays one file. `--set-file exp.yaml` reads several overrides from a YAML file. Runs with overrides are experiments: `tsarena release` never uses them. Write the values you keep into `config(task)` as rules over `TaskSpec` fields ([§ 11](#11-expressing-the-choice-in-configtask)). To search many values, use a sweep ([§ 10](#10-a-sweep)).
+Then `--set monotone_head=false` runs the ablation, and the submitted code stays one file. `--set-file exp.yaml` reads several overrides from a YAML file. Runs with overrides are experiments: `tsarena release` never uses them. Write the values you keep into `config(task)` as rules over `TaskSpec` fields ([§ 11](#11-expressing-the-choice-in-configtask)). To search many values, use a sweep ([§ 10](#10-a-sweep)).
 
 **Curves.** With `pip install matplotlib`, `tsarena plot base no-monotone --task p3_ushcn --work ../arena_work` draws validation WQL and training loss against time for these runs (`arena_work/plots/curves.png`). Look at them before trusting a number. For example, a model still improving at the end of the budget wants a faster schedule, and a validation curve that rises early is overfitting.
 

@@ -37,8 +37,8 @@ The numbers are binding in RULES.md; the links go to the section that defines ea
 | Training budget per task | `task.max_epochs` epochs, with a time cap `task.train_budget_s`; prediction has its own time cap ([§ 6](RULES.md#6-compute)) |
 | Model size and memory | at most 25 M parameters; the reference GPU's memory ([§ 6](RULES.md#6-compute)) |
 | Code | allowed imports only, no file or network access, no pretrained weights or external data, deterministic, all state in `state_dict` ([§ 4](RULES.md#4-forbidden), [§ 7](RULES.md#7-checks)) |
-| Upload | code and `team.yaml` ≤ 2 MB, whole zip ≤ 5 MB, no data files ([§ 5](RULES.md#5-submission-quota-and-nomination)) |
-| Quota | Open now: label `submit`, 1 counted submission per week (Mon–Sun); failed smoke tests free up to 5 per day; at most 10 uploads per day ([§ 5](RULES.md#5-submission-quota-and-nomination)) |
+| Upload | code and `team.yaml` ≤ 2 MB, whole zip ≤ 5 MB, no data files ([§ 5](RULES.md#5-submission-and-quota)) |
+| Quota | Open now: label `submit`, 1 counted submission per week (Mon–Sun); failed smoke tests free up to 5 per day; at most 10 uploads per day ([§ 5](RULES.md#5-submission-and-quota)) |
 | Data | keep datasets local; never share ETT files or files derived from them ([DATA_LICENCES.md](DATA_LICENCES.md)) |
 
 The kit is at https://github.com/dl-sap-course/ts-arena (also as a zip on the leaderboard's **Student kit** page, tab Download, with the rules and FAQ). How the course is assessed is on the course page.
@@ -60,7 +60,7 @@ The kit is at https://github.com/dl-sap-course/ts-arena (also as a zip on the le
 
 ## Submitting
 
-Teams upload a zip of their repository on their **My team** page of the leaderboard. A GPU evaluator runs new uploads and writes status, feedback and scores back to the board. How to do it: [docs/quickstart.md § 7](docs/quickstart.md#7-submit). Rules: [RULES.md § 5](RULES.md#5-submission-quota-and-nomination).
+Teams upload a zip of their repository on their **My team** page of the leaderboard. A GPU evaluator runs new uploads and writes status, feedback and scores back to the board. How to do it: [docs/quickstart.md § 7](docs/quickstart.md#7-submit). Rules: [RULES.md § 5](RULES.md#5-submission-and-quota).
 
 ## Install
 

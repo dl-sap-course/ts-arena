@@ -203,4 +203,4 @@ This section covers the format. Sizes, content, review and sandbox rules are in 
 | Not allowed | SVG, HTML files, other file types in `docs/`, Markdown files other than `docs/architecture.md` | `validate` reports them |
 
 - `docs/architecture.md` must be UTF-8 text.
-- `docs/` is not counted in the 2 MB code cap; it has its own limits ([RULES.md § 5](../RULES.md#5-submission-quota-and-nomination)).
+- `docs/` is not counted in the 2 MB code cap; it has its own limits ([RULES.md § 5](../RULES.md#5-submission-and-quota)).

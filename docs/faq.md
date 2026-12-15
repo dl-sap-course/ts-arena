@@ -51,7 +51,7 @@ With every counted submission: after the public runs of all teams in the queue, 
 Ask the course team for a new one. The old one stops working.
 
 **Which submission is scored on the hidden tasks?**  
-The one labelled `nominate` before the final deadline, or your latest counted submission.
+Your counted submission with the best weekly score (public and hidden combined). The team page marks it as the final candidate; it is re-run with 3 seeds after the board freezes.
 
 ## Scores
 
@@ -78,7 +78,7 @@ Their schemas in `schemas/`: regime and ranges of channels, lengths and missing 
 **How do we test on them?**  
 Build the look-alikes ([quickstart.md § 4](quickstart.md#4-build-the-hidden-task-look-alikes)) and run `tsarena smoke` on them. Their values are synthetic, so use them only to catch crashes and memory problems.
 
-**What if the nominated model fails on a hidden task?**  
+**What if the final model fails on a hidden task?**  
 That task gets twice the constant forecast's loss.
 
 ## Code

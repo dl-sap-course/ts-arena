@@ -53,9 +53,9 @@ Then open your team page on the leaderboard, enter the team token from the cours
 - Uploaded the wrong zip? Tell the course team on the course forum.
 - Never post or commit the team token.
 
-## Nominate your final model
+## Final model
 
-Before the final deadline (on the course page), upload the zip of the code you want scored on the hidden tasks with the label `nominate`. Its code must be identical to one of your counted submissions. Without a nomination, your latest counted submission is the one scored on the hidden tasks.
+Nothing to do: your counted submission with the best weekly score is re-run with 3 seeds for the final ranking. The team page marks it as the final candidate.
 
 ## Licence
 

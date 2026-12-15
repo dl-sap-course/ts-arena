@@ -77,7 +77,7 @@ $$
 
 - The board shows $100\,(1 - C)\,\%$: +5 % means a 5 % lower loss than the best baseline. Lower $C$ is better.
 - A failed task (crash, no checkpoint, wrong shapes, non-finite values) gets twice the constant forecast's loss.
-- The final ranking uses your nominated submission with 3 seeds (weekly runs use 1). Hidden tasks run once, at the end:
+- The final ranking uses your final candidate, the counted submission with your best weekly score (§ 5), re-run with 3 seeds (weekly runs use 1):
 
 $$
 C_{\text{final}} = C_{\text{hidden}}^{\,0.7} \cdot C_{\text{public}}^{\,0.3}
@@ -87,7 +87,7 @@ $$
 
 ### Public test sets
 
-You may use the public test sets locally for anything, including tuning. The hidden tasks are chosen to differ from them, so a model tuned on the public test sets usually does worse on the hidden tasks, which carry 70 % of the score. The final ranking uses your nominated submission (§ 2); the weekly board is feedback.
+You may use the public test sets locally for anything, including tuning. The hidden tasks are chosen to differ from them, so a model tuned on the public test sets usually does worse on the hidden tasks, which carry 70 % of the score. The final ranking uses your best counted submission (§ 2, § 5); the weekly board is feedback.
 
 ## 3. Allowed
 
@@ -120,7 +120,7 @@ You may use the public test sets locally for anything, including tuning. The hid
 - State kept between prediction calls. `forward` must not store inputs or outputs; all model state lives in `state_dict`.
 - Sharing code between teams.
 
-## 5. Submission, quota and nomination
+## 5. Submission and quota
 
 - **Team token.** Each team gets one token, privately. It opens your My team page. Do not share it; if it leaks, ask for a new one.
 - **The zip** contains your team repository, made from the template:
@@ -137,7 +137,7 @@ You may use the public test sets locally for anything, including tuning. The hid
 - **Order.** The evaluator starts new uploads within minutes, one job at a time, first come first served: smoke tests first, then the public tasks of every counted submission, then their hidden tasks.
 - **Status** shows on the same page: pending, queued, running, then complete, failed or rejected, with the reason and your feedback.
 - **Quota.** One counted submission per team per week (Monday to Sunday), no carry-over. A submission counts once it passes the smoke test on the VM. Failed smoke tests are free (at most 5 per day). A crash after a passed smoke test counts. Faults on our side never count.
-- **Nomination.** By the final deadline (on the course page), upload the code to be scored on the hidden tasks with the label `nominate`. Its code must equal one of your counted submissions. Without it, your latest counted submission is nominated.
+- **Final candidate.** You don't choose: your counted submission with the best weekly score ($C_{\text{final}}$ from its weekly public and hidden runs) is your final candidate. Your team page marks it, and it can change with every new counted submission until the final deadline (on the course page). Ties go to the later submission.
 - **Smoke test.** A short fit on tiny data for every public task and hidden schema, a pass at the largest shapes, a save-and-reload check, and shape and finiteness checks. Run `tsarena validate` and `tsarena smoke` before uploading.
 - Your own git repository is optional and can be on any host. We only read uploads.
 
@@ -203,8 +203,8 @@ The course page explains how the course is assessed. These rules cover only the 
 
 ## 11. Hidden tasks
 
-- Every counted submission also runs the hidden tasks once (1 seed), after all public runs in the queue. Your feedback then shows how many hidden runs ran and failed, and one score per regime (regular, irregular) against the constant forecast, rounded to 2 significant digits. Nothing else: no task names, logs, timings or per-task results. These weekly hidden scores are not on the board and do not count for the ranking.
-- The final ranking runs the hidden tasks on the nominated submissions with 3 seeds, after the public board freezes (date on the course page).
+- Every counted submission also runs the hidden tasks once (1 seed), after all public runs in the queue. Your feedback then shows how many hidden runs ran and failed, and one score per regime (regular, irregular) against the constant forecast, rounded to 2 significant digits. Nothing else: no task names, logs, timings or per-task results. These weekly hidden scores are not on the board; they only decide which submission is your final candidate (§ 5).
+- After the public board freezes (date on the course page), each team's final candidate runs all public and hidden tasks again with 3 seeds. That run gives the final ranking.
 - Only your aggregate hidden scores ($C$, $R$, $I$, 3 significant digits) leave the VM. No logs, predictions or per-task results.
 - Hidden tasks are never named or shown one by one, even after the course.
 
@@ -232,7 +232,7 @@ When you register, each member agrees to:
 
 **Reviews.** A TA looks at flagged submissions within 3 working days. Before the final ranking we review the top teams, every flagged team and a few others at random. Most problems are accidents: you then get 48 hours to upload a version that changes only the flagged lines, at no quota cost.
 
-**Rule breaks.** A run or a nominated submission that gained from breaking a rule is removed from the ranking. Deliberate deception (hidden weights, distillation, copied code, a false design card, altered results) goes to the university's misconduct procedure. Two reviewers must agree before either step.
+**Rule breaks.** A run or a final candidate that gained from breaking a rule is removed from the ranking. Deliberate deception (hidden weights, distillation, copied code, a false design card, altered results) goes to the university's misconduct procedure. Two reviewers must agree before either step.
 
 **Appeal.** Write to the course coordinator within 7 days of the decision. You get a written answer within 7 days.
 

@@ -4,6 +4,12 @@ New versions are announced on the leaderboard's **Student kit** page. Update wit
 ([docs/quickstart.md](docs/quickstart.md#update-the-kit)). Entries marked **Action needed** require a change in
 your code; all others do not.
 
+## 1.0.4
+
+- No more nomination. Your counted submission with the best weekly score (public and hidden combined) is your
+  final candidate; it is re-run with 3 seeds for the final ranking. The team page marks it. The `nominate`
+  label is gone.
+
 ## 1.0.3
 
 - Submissions are open now. Upload with the single label `submit`; the receipt time sets the week (Monday to

@@ -146,10 +146,10 @@ Then upload:
 3. Pick `submission.zip` and check the summary the page shows. Tick the confirmation and press "Submit upload". Keep the receipt (upload id, receipt time, sha256).
 4. Follow the status on the My team page: pending → queued → running x/y → complete, failed or rejected. The reason and, after the run, your feedback appear there too.
 
-- What the zip may hold, size limits, the weekly quota, the deadline and the nomination: [RULES.md § 5](../RULES.md#5-submission-quota-and-nomination).
+- What the zip may hold, size limits, the weekly quota and the final candidate: [RULES.md § 5](../RULES.md#5-submission-and-quota).
 - Results appear on the leaderboard once your public runs finish, with truncated logs for the public tasks. The hidden runs follow; your feedback then adds their counts and a coarse score ([RULES.md § 11](../RULES.md#11-hidden-tasks)).
 - Long evaluator queue? Run the public tasks yourself and attach the results with `tsarena release`. They show on the board as self-reported until the evaluator has run your code ([release.md](release.md)).
-- Final model: before the final deadline (on the course page), upload the code of the counted submission you choose, with the label `nominate`.
+- Final model: nothing to do. Your counted submission with the best weekly score is re-run for the final ranking; the team page marks it.
 - Architecture page (optional): edit `docs/architecture.md` ([api.md](api.md#architecture-page)). It is shown after review by the course team.
 
 ## 8. Keep the design card in sync
