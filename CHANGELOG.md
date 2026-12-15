@@ -4,6 +4,11 @@ New versions are announced on the leaderboard's **Student kit** page. Update wit
 ([docs/quickstart.md](docs/quickstart.md#update-the-kit)). Entries marked **Action needed** require a change in
 your code; all others do not.
 
+## 1.0.5
+
+- `tsarena --version` prints the installed kit version. The update section of the quickstart also shows how
+  to update by hand (git or zip).
+
 ## 1.0.4
 
 - No more nomination. Your counted submission with the best weekly score (public and hidden combined) is your

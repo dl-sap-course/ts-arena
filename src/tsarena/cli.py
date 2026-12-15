@@ -498,7 +498,10 @@ def cmd_update(a) -> int:
 
 
 def main(argv=None) -> int:
+    from . import __version__
+
     ap = argparse.ArgumentParser(prog="tsarena")
+    ap.add_argument("--version", action="version", version=f"tsarena {__version__}")
     sp = ap.add_subparsers(dest="cmd", required=True)
     p = sp.add_parser("fetch", help="download the public originals")
     p.add_argument("names", nargs="*")

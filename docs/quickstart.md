@@ -252,12 +252,31 @@ Open your team page on the leaderboard, enter your team token, choose the label 
 
 ## Update the kit
 
-New versions are announced on the leaderboard's **Student kit** page, and `tsarena` prints a one-line notice (at most once a day) when a git clone is behind.
+New versions are announced at the top of the leaderboard, and `tsarena` prints a one-line notice (at most once a day) when a git clone is behind. Check which version you have with `tsarena --version`.
+
+Run these from your working folder (`arena/`, [§ 0](#0-folder-layout)). Only `kit/` changes; `team/`, `tasks/`, `raw/`, `lookalike/` and `arena_work/` stay as they are.
 
 ```bash
 tsarena update --team team --tasks tasks                             # kit cloned with git
 tsarena update ts-arena-<version>.zip --team team --tasks tasks      # kit unpacked from a zip
 ```
+
+By hand, if you prefer:
+
+```bash
+# git clone
+git -C kit pull --ff-only
+pip install -e kit
+tsarena validate --code team
+
+# zip: replace only kit/
+mv kit kit.old
+unzip ts-arena-<version>.zip && mv ts-arena-<version> kit
+pip install -e kit
+tsarena validate --code team
+```
+
+By hand, also set `tsarena_version` in `team/team.yaml` when the first two numbers change (e.g. `"1.1.*"`), and rebuild the tasks if the changelog says so.
 
 - Your team folder is never touched.
 - git clone: it fetches the release tags and fast-forwards `kit/` to the newest one. It refuses while you have edits to kit files; undo them (`git -C kit stash`) first.
