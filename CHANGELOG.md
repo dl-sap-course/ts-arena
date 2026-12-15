@@ -4,6 +4,15 @@ New versions are announced on the leaderboard's **Student kit** page. Update wit
 ([docs/quickstart.md](docs/quickstart.md#update-the-kit)). Entries marked **Action needed** require a change in
 your code; all others do not.
 
+## 1.0.3
+
+- Submissions are open now. Upload with the single label `submit`; the receipt time sets the week (Monday to
+  Sunday, Europe/Rome). One counted submission per week, as before. Uploads labelled `submit-wNN` still work.
+- New uploads start within minutes, first come first served: smoke tests, then the public tasks of every
+  counted submission, then their hidden tasks.
+- Every counted submission also runs the hidden tasks once. The feedback shows how many hidden runs ran or
+  failed and one coarse score per regime (RULES § 11); nothing else about the hidden tasks is released.
+
 ## 1.0.2
 
 - The statelessness check re-predicts each checked window inside its original batch (after one warm-up call)

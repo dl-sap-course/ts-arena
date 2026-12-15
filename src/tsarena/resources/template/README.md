@@ -44,7 +44,7 @@ With your own results attached (official local runs of exactly this code; kit `d
 tsarena release . --tasks ../tasks --work ../arena_work -o ../submission.zip
 ```
 
-Then open your team page on the leaderboard, enter the team token from the course team, choose the label `submit-wNN` (NN = the teaching week, two digits, e.g. `submit-w04`) and upload the zip.
+Then open your team page on the leaderboard, enter the team token from the course team, choose the label `submit` and upload the zip (the receipt time sets the week; one counted submission per week).
 
 - One counted submission per team per week. It counts once the VM's smoke test passes; failed smoke tests are free (at most 5 per team per day). The board accepts at most 10 uploads per team per day.
 - The submission time is when the board server receives the zip. Deadline: Sunday 23:59 of that week.

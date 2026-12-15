@@ -36,13 +36,16 @@ One per weekly run, so weekly scores are noisy (ties within noise show as ≈). 
 ## Submissions
 
 **How do we submit?**  
-`tsarena pack . -o ../submission.zip`, then upload the zip on your My team page with the label `submit-wNN` ([quickstart.md § 7](quickstart.md#7-submit)).
+`tsarena pack . -o ../submission.zip`, then upload the zip on your My team page with the label `submit` ([quickstart.md § 7](quickstart.md#7-submit)). Submissions are open now; the receipt time sets the week.
 
 **Does a broken upload use our week?**  
 Not if it fails the smoke test on the VM (at most 5 such failures per day). A crash after a passed smoke test does count.
 
 **We uploaded twice in one week.**  
-The first upload that passes the smoke test counts; later ones that week are rejected.
+The first upload that passes the smoke test counts; later ones that week (Monday to Sunday) are rejected.
+
+**When do we get feedback on the hidden tasks?**  
+With every counted submission: after the public runs of all teams in the queue, your feedback shows how many hidden runs ran or failed and a coarse score per regime ([RULES.md § 11](../RULES.md#11-hidden-tasks)).
 
 **We lost our team token, or someone saw it.**  
 Ask the course team for a new one. The old one stops working.
