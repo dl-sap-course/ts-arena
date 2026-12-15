@@ -1,8 +1,10 @@
 """Helpers for sampling-based heads (diffusion, flow matching, VAEs, mixtures sampled at test time).
 
-The runner re-predicts a random subset of test windows one at a time and compares them with the first
-predictions (the statelessness check). A model that samples its noise from the global random state
-gives different samples there and fails the check. Two rules make sampling repeatable:
+The runner re-predicts a random subset of test windows in a fresh process (inside their original batches,
+after a warm-up call) and compares them with the first predictions (the statelessness check); a window's
+prediction may not depend on the other windows in its batch (RULES § 7). A model that samples its noise from
+the global random state gives different samples there and fails the check. Two rules make sampling
+repeatable and per-window:
 
 1. draw the noise from a fixed seed (`fixed_noise`), not from the global random state;
 2. give the noise a shape that does not depend on the batch: one noise bank per window slot, shared by

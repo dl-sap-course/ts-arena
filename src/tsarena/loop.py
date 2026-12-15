@@ -671,8 +671,12 @@ def recheck_indices(n_windows: int, frac: float = RECHECK_FRAC, seed: int = 0, m
 
 def recheck(task_dir, code_dir, ckpt_dir, out_dir, seed: int, device: str = "cpu", frac: float = RECHECK_FRAC,
             idx_seed: int = 0, budget_s: float | None = None) -> Path:
-    """Re-predict a random subset of test windows, one window per forward call and in shuffled order,
-    with a model rebuilt from best.pt. Must run in a fresh process (the caller's job). Writes
+    """Re-predict a random subset of test windows with a model rebuilt from best.pt, each inside the batch it
+    had in `predict` (consecutive chunks of val_batch_size), the batches in shuffled order. Must run in a
+    fresh process (the caller's job). The first of these batches runs twice and its first output is discarded,
+    so every checked batch follows a different call than in `predict`: state kept across calls (or draws
+    from the global random state) changes its output, even when the task has a single batch. Same batch
+    shapes give the same GPU kernels, so an honest model matches its first predictions closely. Writes
     <out_dir>/recheck/seed<seed>.npz: idx [k] int64, off [k+1] int64, flat [sum, Q] float32 (rows of a
     regular window are its H*C targets in (h, c) order; of an irregular window, its queries)."""
     task_dir = Path(task_dir)
@@ -685,13 +689,23 @@ def recheck(task_dir, code_dir, ckpt_dir, out_dir, seed: int, device: str = "cpu
     model, cfg = _load_model(task_dir, code_dir, ckpt_dir, spec, dev)
     use_amp = bool(cfg["amp"]) and native_bf16(dev)
     idx = recheck_indices(len(ws), frac, idx_seed)
-    rows = []
+    bs = max(1, int(cfg["val_batch_size"]))
+    batches = sorted({int(i) // bs for i in idx})
+    order = np.random.default_rng([int(idx_seed), 3]).permutation(len(batches))
+    got: dict[int, np.ndarray] = {}
     with torch.no_grad():
-        for i in idx:
-            (o,) = _predict_batch(model, ws, np.array([i]), cfg["view"], spec, dev, use_amp, Q)
-            rows.append(o.reshape(-1, Q))
+        for n, j in enumerate([order[0], *order] if len(order) else []):
+            b = batches[j]
+            bidx = np.arange(b * bs, min((b + 1) * bs, len(ws)))
+            outs = _predict_batch(model, ws, bidx, cfg["view"], spec, dev, use_amp, Q)
+            if n == 0:
+                continue  # the warm-up call: its output is not compared
+            for i in idx:
+                if int(i) // bs == b:
+                    got[int(i)] = outs[int(i) - b * bs].reshape(-1, Q)
             if clock.elapsed() > budget * HARD_FACTOR + 1.0:
                 raise BudgetExceeded(f"recheck exceeded its {budget:.1f} s budget")
+    rows = [got[int(i)] for i in idx]
     off = np.concatenate([[0], np.cumsum([len(r) for r in rows])]).astype(np.int64)
     p = Path(out_dir) / "recheck" / f"seed{seed}.npz"
     p.parent.mkdir(parents=True, exist_ok=True)

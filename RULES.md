@@ -181,7 +181,8 @@ You may run the public tasks yourself and upload the results with your code ([do
 
 - `tsarena validate` runs locally and on the VM. It checks file layout and sizes, binary files, imports, dynamic code and file access, large literals, the `TaskSpec` rules of § 4, `config`'s output, hook signatures, the design card, `team.yaml` and the parameter cap.
 - The VM runs further private checks. A finding sends your code to a person for review (§ 14); it does not reject the submission by itself.
-- At prediction time, windows arrive in time order and 2 % of them are predicted again in a fresh process. A difference above 1e-4 fails the run.
+- At prediction time, windows arrive in time order, in batches of `val_batch_size`. Then 2 % of them are predicted again in a fresh process, each inside its original batch, after one warm-up call. A difference above 1e-4 (5e-2 with mixed precision) fails the run.
+- A window's prediction may depend only on that window's context and the trained model, never on the other windows in its batch. Reviews check this.
 - The smoke test trains twice with the same seed; large differences point to unseeded randomness.
 - The sandbox has no network, read-only data and no test targets.
 

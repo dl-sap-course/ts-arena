@@ -288,7 +288,7 @@ Then `--set monotone_head=false` runs the ablation, and the nominated code stays
 
 ## 13. Sampling heads (diffusion, flow matching)
 
-A generative head (diffusion, flow matching, a VAE decoder) predicts by drawing samples. The loop still needs 9 quantiles per query, and one rule of the runner applies: it re-predicts some test windows one at a time, in another order, and compares them with the first predictions ([RULES.md § 7](../RULES.md#7-checks)). Samples drawn from the global random state differ between the two runs, and the task fails as `stateful`. Two rules make sampling repeatable:
+A generative head (diffusion, flow matching, a VAE decoder) predicts by drawing samples. The loop still needs 9 quantiles per query, and two rules of the runner apply ([RULES.md § 7](../RULES.md#7-checks)): it re-predicts some test windows in a fresh process, after a warm-up call and in another order, and compares them with the first predictions; and a window's prediction may not depend on the other windows in its batch. Samples drawn from the global random state differ between the two runs, and the task fails as `stateful`. Two rules make sampling repeatable and per-window:
 
 1. Draw the noise with `tsarena.blocks.fixed_noise` (a fixed seed), never with `torch.randn` at prediction time. Training may use `torch.randn` freely: the loop seeds it.
 2. Give the noise a shape that does not depend on the batch: one bank per query slot (`task.max_queries_per_window`) or per grid cell (`[S, H, C]`), shared by every window of the batch.

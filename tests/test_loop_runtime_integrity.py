@@ -167,3 +167,34 @@ def test_validation_forward_error_is_a_student_error():
     finally:
         loop.make_batch = orig
     assert called["n"] == 2
+
+
+BATCH_ROUNDING = '''
+
+class _BatchShape(torch.nn.Module):
+    """No state across calls, but the output depends slightly on the batch shape, as GPU kernels do."""
+    def __init__(self, inner):
+        super().__init__()
+        self.inner = inner
+
+    def forward(self, b):
+        out = self.inner(b)
+        return out + 1e-3 * out.shape[0]
+
+
+def build_model(cfg, task):  # noqa: F811
+    return _BatchShape(Constant(task.n_channels))
+'''
+
+
+@pytest.mark.parametrize("regime", ["regular", "irregular"])
+def test_recheck_uses_the_original_batches(tasks, tmp_path, regime):
+    """Windows are re-predicted inside their own batch (several batches, the last one partial): rounding that
+    depends on the batch shape passes, which a one-window-per-call recheck would flag."""
+    td = tasks[regime]
+    code = _variant(tmp_path, "batchshape", BATCH_ROUNDING)
+    loop.fit(td, code, tmp_path / "ck", seed=0, max_steps=3, cfg_overrides={"val_batch_size": 5})
+    pred = loop.predict(td, code, tmp_path / "ck", tmp_path / "out", seed=0)
+    rp = loop.recheck(td, code, tmp_path / "ck", tmp_path / "re", seed=0, frac=0.5, idx_seed=2)
+    cmp = loop.recheck_compare(td, pred, rp)
+    assert cmp["ok"] and cmp["n_windows"] > 5, cmp

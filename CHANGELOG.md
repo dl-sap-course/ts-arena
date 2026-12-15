@@ -4,6 +4,14 @@ New versions are announced on the leaderboard's **Student kit** page. Update wit
 ([docs/quickstart.md](docs/quickstart.md#update-the-kit)). Entries marked **Action needed** require a change in
 your code; all others do not.
 
+## 1.0.2
+
+- The statelessness check re-predicts each checked window inside its original batch (after one warm-up call)
+  instead of alone. GPUs round slightly differently for a single window than for a full batch, which made
+  some honest models fail. State kept across calls is still caught.
+- RULES § 7 states that a window's prediction may depend only on that window, never on the other windows in
+  its batch.
+
 ## 1.0.1
 
 - Early stopping counts epochs on every machine. On slow machines the loop also validates after each 1/20 of the
