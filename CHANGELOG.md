@@ -4,6 +4,12 @@ New versions are announced on the leaderboard's **Student kit** page. Update wit
 ([docs/quickstart.md](docs/quickstart.md#update-the-kit)). Entries marked **Action needed** require a change in
 your code; all others do not.
 
+## 1.0.6
+
+- The leaderboard shows each team's counted submission with the best public score, not the latest. Your My
+  team page lists all your submissions, marks the one on the leaderboard and charts your progress. The upload
+  steps in the quickstart match the current Submit tab (no label to choose).
+
 ## 1.0.5
 
 - `tsarena --version` prints the installed kit version. The update section of the quickstart also shows how

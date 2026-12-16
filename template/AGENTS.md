@@ -54,7 +54,7 @@ An official run trains every task up to its epoch cap, with a time cap of 60 min
    - the table in `results/RESULTS.md`;
    - anything listed as missing, stale, development budget or other build;
    - the zip's path and sha256.
-   The team uploads the zip on their team page with the label `submit`.
+   The team uploads the zip on the Submit tab of their team page.
 
 If the work ran on several machines, combine the ledgers with `--work` repeated (`--work ../arena_work --work ../colab_work`). Copy the ledgers whole.
 

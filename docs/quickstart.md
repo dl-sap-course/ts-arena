@@ -142,9 +142,9 @@ zip -r ../submission.zip . -x '.git/*' 'raw/*' 'tasks/*' 'lookalike/*' 'arena_wo
 Then upload:
 
 1. Open the leaderboard (the lobby's **Open the board** button), go to the **My team** page and enter your team token (the lobby's **Copy token** button).
-2. Choose the label `submit`. The receipt time sets the week.
-3. Pick `submission.zip` and check the summary the page shows. Tick the confirmation and press "Submit upload". Keep the receipt (upload id, receipt time, sha256).
-4. Follow the status on the My team page: pending → queued → running x/y → complete, failed or rejected. The reason and, after the run, your feedback appear there too.
+2. On the **Submit** tab, pick `submission.zip`, check the file count and size the page shows, and press **Upload**. The receipt time sets the week.
+3. Follow the status on the **My submissions** tab: pending → queued → running → done, failed or rejected. The reason and, after the run, your feedback appear there too.
+4. The **Results** tab lists all your scored submissions, marks the one on the leaderboard (your best public score) and charts your progress.
 
 - What the zip may hold, size limits, the weekly quota and the final candidate: [RULES.md § 5](../RULES.md#5-submission-and-quota).
 - Results appear on the leaderboard once your public runs finish, with truncated logs for the public tasks. The hidden runs follow; your feedback then adds their counts and a coarse score ([RULES.md § 11](../RULES.md#11-hidden-tasks)).
@@ -244,7 +244,7 @@ from google.colab import files
 files.download("/content/submission.zip")
 ```
 
-Open your team page on the leaderboard, enter your team token, choose the label `submit` and upload `submission.zip` ([§ 7](#7-submit)). The status and feedback appear on the same page.
+Open your team page on the leaderboard, enter your team token and upload `submission.zip` on the Submit tab ([§ 7](#7-submit)). The status and feedback appear on the same page.
 
 - Never put the team token in the notebook.
 - If you use git, set a pseudonym and a non-identifying e-mail (`git config user.name`, `user.email`) if you want your commits to stay pseudonymous ([RULES.md § 13](../RULES.md#13-privacy)).

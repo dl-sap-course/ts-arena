@@ -133,10 +133,11 @@ You may use the public test sets locally for anything, including tuning. The hid
 | also allowed | `ATTRIBUTION.md`, `LICENSE`, `README.md` | |
 | whole zip | | 5 MB |
 
-- **Uploading.** Submissions are open now. On your My team page, choose the label `submit` and upload the zip. The board's receipt time sets the week (Monday 00:00 to Sunday 23:59, Europe/Rome). At most 10 uploads per team per day.
+- **Uploading.** Submissions are open now. Upload the zip on the Submit tab of your My team page. The board's receipt time sets the week (Monday 00:00 to Sunday 23:59, Europe/Rome). At most 10 uploads per team per day.
 - **Order.** The evaluator starts new uploads within minutes, one job at a time, first come first served: smoke tests first, then the public tasks of every counted submission, then their hidden tasks.
 - **Status** shows on the same page: pending, queued, running, then complete, failed or rejected, with the reason and your feedback.
 - **Quota.** One counted submission per team per week (Monday to Sunday), no carry-over. A submission counts once it passes the smoke test on the VM. Failed smoke tests are free (at most 5 per day). A crash after a passed smoke test counts. Faults on our side never count.
+- **Leaderboard row.** The weekly leaderboard shows your counted submission with the best public score, not necessarily the latest. Your My team page lists all your submissions with their scores and marks the one on the leaderboard.
 - **Final candidate.** You don't choose: your counted submission with the best weekly score ($C_{\text{final}}$ from its weekly public and hidden runs) is your final candidate. Your team page marks it, and it can change with every new counted submission until the final deadline (on the course page). Ties go to the later submission.
 - **Smoke test.** A short fit on tiny data for every public task and hidden schema, a pass at the largest shapes, a save-and-reload check, and shape and finiteness checks. Run `tsarena validate` and `tsarena smoke` before uploading.
 - Your own git repository is optional and can be on any host. We only read uploads.
